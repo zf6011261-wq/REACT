@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Dream Home — каталог домов, квартир и вилл в Таджикистане: поиск, карта, избранное и ипотечный калькулятор." />
+    <title>Dream Home — Каталог недвижимости</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <script>
+      // Тема применяется до отрисовки, чтобы страница не мигала
+      try {
+        const theme = JSON.parse(localStorage.getItem('dream-home:theme'))
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

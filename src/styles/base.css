@@ -1,0 +1,96 @@
+/* Цвета: ляпис-лазурь как акцент, холодный камень как фон */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f2f4f7, #0d1220);
+  --surface: light-dark(#ffffff, #161d2f);
+  --sunken: light-dark(#e6eaf0, #1f283d);
+  --text: light-dark(#131a2b, #edf0f7);
+  --muted: light-dark(#566075, #a0abc2);
+  --line: light-dark(#d5dbe5, #2b3650);
+  --accent: light-dark(#2443b8, #93a9ff);
+  --on-accent: light-dark(#ffffff, #0d1220);
+  --deep: light-dark(#14225c, #1a2650);
+  --like: light-dark(#c8324a, #ff7d90);
+
+  --font-body: 'Onest Variable', system-ui, sans-serif;
+  --font-display: 'Geologica Variable', var(--font-body);
+  --radius: 20px;
+  --radius-s: 12px;
+  --shadow: 0 16px 40px -16px light-dark(rgb(19 26 43 / 0.28), rgb(0 0 0 / 0.7));
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header: 72px;
+  --tabbar: 0px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  scroll-padding-top: calc(var(--header) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--font-body);
+  transition: background-color 0.4s, color 0.4s;
+}
+#root { min-block-size: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; outline: none; }
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 600; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); font-weight: 600; }
+h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-inline-size: 100%; }
+ul, ol { padding: 0; list-style: none; }
+fieldset { border: 0; padding: 0; min-inline-size: 0; }
+legend { padding: 0; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button, select, label:has(input[type='radio']) { cursor: pointer; }
+dd { margin: 0; }
+.icon { flex: none; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+.container { inline-size: min(1280px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
+.page { padding-block: clamp(28px, 4vw, 56px) 80px; }
+.section { padding-block-start: clamp(56px, 7vw, 96px); }
+.section > h2 { margin-block-end: 28px; }
+.container.section:last-child { padding-block-end: 96px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-block-end: 28px; }
+.section-head p { margin-block-start: 8px; }
+.muted { color: var(--muted); }
+.lead { color: var(--muted); font-size: 1.125rem; max-inline-size: 60ch; margin-block: 14px 32px; }
+.text-link { color: var(--accent); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
+.text-link:hover { text-decoration-color: currentColor; }
+
+.skip-link { position: fixed; inset: 8px auto auto 8px; z-index: 100; padding: 10px 16px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-s); translate: 0 -200%; }
+.skip-link:focus { translate: 0; }
+
+/* Смена страниц: мягкое растворение и «перелёт» фотографии */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+::view-transition-group(property-photo) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
+::view-transition-old(property-photo), ::view-transition-new(property-photo) { block-size: 100%; object-fit: cover; overflow: clip; border-radius: var(--radius); }
+
+/* Карточки проявляются по мере прокрутки, без JavaScript */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card, .category, .mortgage {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
